@@ -205,13 +205,13 @@ def symbol_to_word_ratio(span: Union[Span, Doc], symbol: str) -> float:
 
 def span_ngrams(
     span: Union[Span, Doc],
-    ngram_range: Tuple[int, int],
+    ngram_range: List[int],
 ) -> Dict[int, Dict[str, Union[int, List[Span]]]]:
     """Calculates the counts of n-grams in the specified range.
 
     Args:
         span (Union[Span, Doc]): A spaCy Span or Doc object.
-        ngram_range (Tuple[int, int]): The n-gram range.
+        ngram_range (List[int]): The n-gram range.
 
     Returns:
         Dict[int, Dict[str, Union[int, List[Span]]]]: A dictionary that for each n in
@@ -239,7 +239,7 @@ def span_ngrams(
 
 def duplicate_ngram_fraction(
     span: Union[Span, Doc],
-    ngram_range: Tuple[int, int],
+    ngram_range: List[int],
 ) -> Dict[int, float]:
     """Calculates the character fraction of duplicate n-gram over the overall
     text, taking care not to count overlapping n-grams twice. This does not
@@ -247,7 +247,7 @@ def duplicate_ngram_fraction(
 
     Args:
         span (Union[Span, Doc]): A spaCy Span or Doc object.
-        ngram_range (Tuple[int, int], optional): The n-gram range.
+        ngram_range (List[int], optional): The n-gram range.
 
     Returns:
         Dict[int, float]: the fraction of duplicate characters for each
@@ -280,14 +280,14 @@ def duplicate_ngram_fraction(
 
 def top_ngram_chr_fraction(
     span: Union[Doc, Span],
-    ngram_range: Tuple[int, int],
+    ngram_range: List[int],
     min_count: int = 0,
 ) -> Dict[int, float]:
     """Calculates the character fraction of the top ngrams.
 
     Args:
         span (Union[Span, Doc]): A spaCy Span or Doc object.
-        ngram_range (Tuple[int, int], optional): Range of n grams to examine.
+        ngram_range (List[int], optional): Range of n grams to examine.
         min_count (int): Minimum count of n-grams to before an n-gram is considered
             a top n-gram. Defaults to 0.
 
@@ -367,9 +367,9 @@ class Quality:
         self,
         nlp: Language,
         name: str,
-        top_ngram_range: Tuple[int, int],
+        top_ngram_range: List[int],
         top_ngram_min_count: int,
-        duplicate_n_gram_fraction_range: Tuple[int, int],
+        duplicate_n_gram_fraction_range: List[int],
         vocab: Optional[Mapping],
         quality_thresholds: Optional[QualityThresholds] = None,
         force: bool = False,
@@ -586,9 +586,9 @@ class Quality:
 def create_quality_component(
     nlp: Language,
     name: str,
-    top_ngram_range: Tuple[int, int],
+    top_ngram_range: List[int],
     top_ngram_min_count: int,
-    duplicate_n_gram_fraction_range: Tuple[int, int],
+    duplicate_n_gram_fraction_range: List[int],
     vocab: Optional[Mapping],
     force: bool = True,
 ) -> Callable[[Doc], Doc]:
@@ -624,11 +624,11 @@ def create_quality_component(
             nlp.add_pipe call.
         name (str): name of the component. Can be optionally specified in the
             nlp.add_pipe call, using the name argument.
-        top_ngram_range (Tuple[int]): range of n-grams to calculate the
+        top_ngram_range (List[int]): range of n-grams to calculate the
             proportion of the top n-gram. Defaults to [2, 4].
         top_ngram_min_count (int): minimum number of times a n-gram must occur to
             be considered a top n-gram. Defaults to 3.
-        duplicate_n_gram_fraction_range (Tuple[int]): range of n-grams to
+        duplicate_n_gram_fraction_range (List[int]): range of n-grams to
             calculate the proportion of duplicate n-grams. Defaults to [5, 10].
         vocab (Optional[Mapping]): vocabulary to use for calculating the
             out-of-vocabulary ratio (`oov_ratio`). If None, will use the vocabulary
