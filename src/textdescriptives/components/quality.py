@@ -586,9 +586,9 @@ class Quality:
 def create_quality_component(
     nlp: Language,
     name: str,
-    top_ngram_range: Tuple[int, int],
+    top_ngram_range: List[int],
     top_ngram_min_count: int,
-    duplicate_n_gram_fraction_range: Tuple[int, int],
+    duplicate_n_gram_fraction_range: List[int],
     vocab: Optional[Mapping],
     force: bool = True,
 ) -> Callable[[Doc], Doc]:
